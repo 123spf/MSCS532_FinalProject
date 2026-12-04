@@ -1,5 +1,8 @@
 
 
+from bisect import bisect
+
+
 def linear_search(sorted_ids, target_id):
     """
     Search for target_id by checking every item from start to finish.
@@ -45,4 +48,24 @@ def binary_search_python(sorted_ids, target_id):
             right_boundary = mid - 1
 
     # Return False if left_boundary moves past right_boundary (there are no more items to check). Item is not in the list.
+    return False
+
+
+def binary_search_bisect(sorted_ids, target_id):
+    """
+    Search a sorted list using Python's built-in bisect_left function.
+    Returns True if found, or False if it is not in the list.
+    O(log n) time complexity
+    """
+    # Search for target_id in sorted list using bisect_left. 
+    # Assign index the value of the first slot where target_id belongs in sorted_ids.
+    index = bisect.bisect_left(sorted_ids, target_id)
+
+    # Confirm two things before saying True:
+    # 1. index is still inside the list (not past the last item).
+    # 2. The value sitting at that index actually equals target_id.
+    if index < len(sorted_ids) and sorted_ids[index] == target_id:
+        return True
+
+    # Otherwise, target_id was not in the list.
     return False
