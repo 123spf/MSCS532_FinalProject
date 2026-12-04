@@ -1,4 +1,13 @@
 
+"""
+search_algorithms.py
+
+Contains three lookup functions that check whether a target molecule ID
+exists in a sorted list of IDs:
+1. linear_search: checks one item at a time in O(n) time.
+2. binary_search_python: pure-Python binary search loop in O(log n) time.
+3. binary_search_bisect: C-backed standard library binary search in O(log n) time.
+"""
 
 from bisect import bisect
 
@@ -6,8 +15,7 @@ from bisect import bisect
 def linear_search(sorted_ids, target_id):
     """
     Search for target_id by checking every item from start to finish.
-    Returns True if found, or False if it is not in the list. 
-    O(n) time complexity baseline.
+    Returns True if found, or False if it is not in the list.
     """
     # Check each ID in the list one by one.
     for current_id in sorted_ids:
@@ -21,8 +29,7 @@ def linear_search(sorted_ids, target_id):
 def binary_search_python(sorted_ids, target_id):
     """
     Search a sorted list using a Python binary search loop.
-    Returns True if found, or False if it is not in the list. 
-    O(log n) time complexity.
+    Returns True if found, or False if it is not in the list.
     """
     # Sets two boundary markers covering the entirety of the list.
     # Index 0 on the left. Last index on the right.
@@ -55,7 +62,6 @@ def binary_search_bisect(sorted_ids, target_id):
     """
     Search a sorted list using Python's built-in bisect_left function.
     Returns True if found, or False if it is not in the list.
-    O(log n) time complexity
     """
     # Search for target_id in sorted list using bisect_left. 
     # Assign index the value of the first slot where target_id belongs in sorted_ids.
