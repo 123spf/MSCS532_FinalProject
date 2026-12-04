@@ -3,7 +3,8 @@
 def linear_search(sorted_ids, target_id):
     """
     Search for target_id by checking every item from start to finish.
-    Returns True if found, or False if it is not in the list.
+    Returns True if found, or False if it is not in the list. 
+    O(n) time complexity baseline.
     """
     # Check each ID in the list one by one.
     for current_id in sorted_ids:
@@ -14,4 +15,34 @@ def linear_search(sorted_ids, target_id):
     # Return False if the loop finishes without finding a match.
     return False
 
+def binary_search_python(sorted_ids, target_id):
+    """
+    Search a sorted list using a Python binary search loop.
+    Returns True if found, or False if it is not in the list. 
+    O(log n) time complexity.
+    """
+    # Sets two boundary markers covering the entirety of the list.
+    # Index 0 on the left. Last index on the right.
+    left_boundary = 0
+    right_boundary = len(sorted_ids) - 1
 
+    # Continue searching until left_boundary and right_boundary meet or cross each other.
+    while left_boundary <= right_boundary:
+        # Calculate the middle index between left_boundary and right_boundary.
+        mid = (left_boundary + right_boundary) // 2
+        #Jumps directly to the middle id in O(1) time. Stores the value of the middle id in mid_value.
+        mid_value = sorted_ids[mid]
+
+        # Case 1: The middle item matches target_id.
+        if mid_value == target_id:
+            return True
+        # Case 2: The middle item is less than the target.
+        # The target is larger than left_boundary and mid_value, so discard the left smaller half, and move left_boundary, 1 index to the right of mid_value.
+        elif mid_value < target_id:
+            left_boundary = mid + 1
+        # Case 3: The target is smaller, so discard the right larger half, and move right_boundary, 1 index to the left of mid_value.
+        else:
+            right_boundary = mid - 1
+
+    # Return False if left_boundary moves past right_boundary (there are no more items to check). Item is not in the list.
+    return False
