@@ -9,8 +9,7 @@ exists in a sorted list of IDs:
 3. binary_search_bisect: C-backed standard library binary search in O(log n) time.
 """
 
-from bisect import bisect
-
+import bisect
 
 def linear_search(sorted_ids, target_id):
     """
