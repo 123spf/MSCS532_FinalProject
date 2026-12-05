@@ -1,4 +1,3 @@
-
 """
 search_algorithms.py
 
@@ -39,17 +38,17 @@ def binary_search_python(sorted_ids, target_id):
     while left_boundary <= right_boundary:
         # Calculate the middle index between left_boundary and right_boundary.
         mid = (left_boundary + right_boundary) // 2
-        #Jumps directly to the middle id in O(1) time. Stores the value of the middle id in mid_value.
+        # Jumps directly to the middle id in O(1) time. Stores the value of the middle id in mid_value.
         mid_value = sorted_ids[mid]
 
         # Case 1: The middle item matches target_id.
         if mid_value == target_id:
             return True
         # Case 2: The middle item is less than the target.
-        # The target is larger than left_boundary and mid_value, so discard the left smaller half, and move left_boundary, 1 index to the right of mid_value.
+        # The target is larger than mid_value, so discard the left half, and move left_boundary, 1 index to the right of mid.
         elif mid_value < target_id:
             left_boundary = mid + 1
-        # Case 3: The target is smaller, so discard the right larger half, and move right_boundary, 1 index to the left of mid_value.
+        # Case 3: The target is smaller than mid_value, so discard the right half, and move right_boundary, 1 index to the left of mid.
         else:
             right_boundary = mid - 1
 
