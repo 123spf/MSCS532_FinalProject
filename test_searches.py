@@ -1,8 +1,8 @@
 """
 test_searches.py
 
-Verifies that linear_search, binary_search_python, and binary_search_bisect
-all return the exact same True or False answer across common and edge cases.
+Tests linear_search, binary_search_python, and binary_search_bisect before
+benchmarking to confirm all three return the same True or False answer.
 """
 
 from search_algorithms import (
@@ -14,13 +14,13 @@ from search_algorithms import (
 
 def run_tests():
     """
-    Create sample sorted lists and target IDs, run all three search functions
-    on each case, and confirm every result matches the expected answer.
+    Run 9 standard and edge-case checks across all three search functions.
     """
-    # Create one reusable sorted list for standard test cases.
+    # Reusable sorted list for standard and out-of-range test cases.
     sample_ids = [10, 20, 30, 40, 50]
 
-    # Each tuple holds: (test name, sorted_ids, target_id, expected answer)
+    # Each tuple is: (test name, sorted list, target ID, expected result).
+    # Covers empty/single lists, endpoints, middle, and missing values (including above max).
     test_cases = [
         ("Empty list", [], 10, False),
         ("Single item found", [42], 42, True),
@@ -39,7 +39,7 @@ def run_tests():
         python_result = binary_search_python(sorted_ids, target_id)
         bisect_result = binary_search_bisect(sorted_ids, target_id)
 
-        # Stop immediately with a clear error message if any function is wrong.
+        # Stop immediately with a clear message if any function disagrees.
         assert linear_result == expected, f"linear_search failed on: {name}"
         assert python_result == expected, f"binary_search_python failed on: {name}"
         assert bisect_result == expected, f"binary_search_bisect failed on: {name}"
@@ -49,6 +49,5 @@ def run_tests():
     print("\nAll 9 tests passed for all three search functions.")
 
 
-# Run the test suite only when this file is executed directly.
 if __name__ == "__main__":
     run_tests()
